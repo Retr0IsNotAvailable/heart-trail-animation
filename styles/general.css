@@ -7,11 +7,12 @@
 
 body {
   height: 100vh;
-  background: #000;
+  background: #333;
+  overflow: hidden;
 }
 
 span {
-  background: url('../images/AS.webp');
+  background: url('../images/bubble.png');
   width: 6.25rem;
   height: 6.25rem;
   position: absolute;
@@ -19,5 +20,19 @@ span {
   left: 50%;
   transform: translate(-50%, -50%);
   background-size: cover;
+  pointer-events: none;
+  animation: animate 6s linear;
+}
 
+@keyframes animate {
+  0% {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    filter: hue-rotate(0);
+  }
+  100% {
+    transform: translate(-50%, -999%);
+    opacity: 0;
+    filter: hue-rotate(720deg); 
+  }
 }
